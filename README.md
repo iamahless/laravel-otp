@@ -23,7 +23,7 @@ php artisan migrate
 ## Usage 🧨
 
 >**NOTE**</br>
->Response are returned as objects. You can access its attributes with the arrow operator (`->`)
+>Responses are returned as `Ichtrojan\Otp\Dto\OtpResponse` DTO instances. You can access the attributes (`status`, `message`, and `token`) using the arrow operator (`->`).
 
 ### Generate OTP
 

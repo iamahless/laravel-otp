@@ -5,6 +5,7 @@ namespace Ichtrojan\Otp;
 use Carbon\Carbon;
 use Exception;
 use Ichtrojan\Otp\Models\Otp as Model;
+use Ichtrojan\Otp\Dto\OtpResponse;
 
 class Otp
 {
@@ -13,10 +14,10 @@ class Otp
      * @param string $type
      * @param int $length
      * @param int $validity
-     * @return mixed
+     * @return OtpResponse
      * @throws Exception
      */
-    public function generate(string $identifier, string $type, int $length = 4, int $validity = 10) : object
+    public function generate(string $identifier, string $type, int $length = 4, int $validity = 10) : OtpResponse
     {
         Model::where('identifier', $identifier)->where('valid', true)->delete();
 
@@ -37,11 +38,7 @@ class Otp
             'validity' => $validity
         ]);
 
-        return (object)[
-            'status' => true,
-            'token' => $token,
-            'message' => 'OTP generated'
-        ];
+        return new OtpResponse(true, 'OTP generated', $token);
     }
 
     /**
@@ -65,9 +62,9 @@ class Otp
     /**
      * @param string $identifier
      * @param string $token
-     * @return mixed
+     * @return OtpResponse
      */
-    public function validate(string $identifier, string $token): object
+    public function validate(string $identifier, string $token): OtpResponse
     {
         $otp = Model::where('identifier', $identifier)->where('token', $token)->first();
 
@@ -79,31 +76,19 @@ class Otp
                 $otp->update(['valid' => false]);
 
                 if (strtotime($validity) < strtotime($now)) {
-                    return (object)[
-                        'status' => false,
-                        'message' => 'OTP Expired'
-                    ];
+                    return new OtpResponse(false, 'OTP Expired');
                 }
 
                 $otp->update(['valid' => false]);
 
-                return (object)[
-                    'status' => true,
-                    'message' => 'OTP is valid'
-                ];
+                return new OtpResponse(true, 'OTP is valid');
             }
 
             $otp->update(['valid' => false]);
 
-            return (object)[
-                'status' => false,
-                'message' => 'OTP is not valid'
-            ];
+            return new OtpResponse(false, 'OTP is not valid');
         } else {
-            return (object)[
-                'status' => false,
-                'message' => 'OTP does not exist'
-            ];
+            return new OtpResponse(false, 'OTP does not exist');
         }
     }
 
