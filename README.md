@@ -30,9 +30,9 @@ php artisan migrate
 ```php
 <?php
 
-use Ichtrojan\Otp\Otp;
+use Ichtrojan\Otp\Facades\Otp;
 
-(new Otp)->generate(string $identifier, string $type, int $length = 4, int $validity = 10);
+Otp::generate(string $identifier, string $type, int $length = 4, int $validity = 10);
 ```
 
 * `$identifier`: The identity that will be tied to the OTP.
@@ -45,9 +45,9 @@ use Ichtrojan\Otp\Otp;
 ```php
 <?php
 
-use Ichtrojan\Otp\Otp;
+use Ichtrojan\Otp\Facades\Otp;
 
-(new Otp)->generate('michael@okoh.co.uk', 'numeric', 6, 15);
+Otp::generate('michael@okoh.co.uk', 'numeric', 6, 15);
 ```
 
 This will generate a six digit OTP that will be valid for 15 minutes and the success response will be:
@@ -65,9 +65,9 @@ This will generate a six digit OTP that will be valid for 15 minutes and the suc
 ```php
 <?php
 
-use Ichtrojan\Otp\Otp;
+use Ichtrojan\Otp\Facades\Otp;
 
-(new Otp)->validate(string $identifier, string $token)
+Otp::validate(string $identifier, string $token)
 ```
 
 * `$identifier`: The identity that is tied to the OTP.
@@ -78,9 +78,9 @@ use Ichtrojan\Otp\Otp;
 ```php
 <?php
 
-use Ichtrojan\Otp\Otp;
+use Ichtrojan\Otp\Facades\Otp;
 
-(new Otp)->validate('michael@okoh.co.uk', '282581');
+Otp::validate('michael@okoh.co.uk', '282581');
 ```
 
 #### Responses
@@ -127,9 +127,10 @@ To verify the validity of an OTP without marking it as used, you can use the `is
 
 ```php
 <?php
-use Ichtrojan\Otp\Otp;
 
-(new Otp)->isValid(string $identifier, string $token);
+use Ichtrojan\Otp\Facades\Otp;
+
+Otp::isValid(string $identifier, string $token);
 ```
 
 This will return a boolean value of the validity of the OTP.

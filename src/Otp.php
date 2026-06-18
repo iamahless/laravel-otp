@@ -21,16 +21,11 @@ class Otp
     {
         Model::where('identifier', $identifier)->where('valid', true)->delete();
 
-        switch ($type) {
-            case "numeric":
-                $token = $this->generateNumericToken($length);
-                break;
-            case "alpha_numeric":
-                $token = $this->generateAlphanumericToken($length);
-                break;
-            default:
-                throw new Exception("{$type} is not a supported type");
-        }
+        $token = match ($type) {
+            'numeric' => $this->generateNumericToken($length),
+            'alpha_numeric' => $this->generateAlphanumericToken($length),
+            default => throw new Exception("{$type} is not a supported type"),
+        };
 
         Model::create([
             'identifier' => $identifier,
@@ -75,11 +70,9 @@ class Otp
 
                 $otp->update(['valid' => false]);
 
-                if (strtotime($validity) < strtotime($now)) {
+                if ($now->gt($validity)) {
                     return new OtpResponse(false, 'OTP Expired');
                 }
-
-                $otp->update(['valid' => false]);
 
                 return new OtpResponse(true, 'OTP is valid');
             }
@@ -113,10 +106,16 @@ class Otp
     /**
      * @param int $length
      * @return string
+     * @throws Exception
      */
     private function generateAlphanumericToken(int $length = 4): string
     {
+        $token = "";
         $characters = '0123456789abcdefghijklmnopqrstuvwxyz';
-        return substr(str_shuffle($characters), 0, $length);
+        $max = strlen($characters) - 1;
+        for ($i = 0; $i < $length; $i++) {
+            $token .= $characters[random_int(0, $max)];
+        }
+        return $token;
     }
 }

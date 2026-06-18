@@ -20,10 +20,15 @@
                 "Ichtrojan\\Otp\\OtpServiceProvider"
             ],
             "aliases": {
-                "Otp": "Ichtrojan\\Otp\\Otp"
+                "Otp": "Ichtrojan\\Otp\\Facades\\Otp"
             }
         }
     },
-    "require": {},
+    "require": {
+        "php": "^8.0",
+        "illuminate/support": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/database": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/console": "^8.0|^9.0|^10.0|^11.0|^12.0|^13.0"
+    },
     "description": "A simple package to generate and validate OTPs"
 }

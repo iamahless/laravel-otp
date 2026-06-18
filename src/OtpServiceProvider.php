@@ -13,6 +13,9 @@ class OtpServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        $this->app->singleton('otp', function ($app) {
+            return new \Ichtrojan\Otp\Otp();
+        });
     }
 
     /**
